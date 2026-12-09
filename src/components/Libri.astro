@@ -4,6 +4,22 @@
     <h2 id="libri-title" class="section-title">Libri</h2>
     <p class="section-subtitle">Testi nati da esperienza, attrito, ricerca.</p>
 
+    <!-- Новинка на початку секції -->
+    <article class="book-spotlight" aria-labelledby="nuova-uscita-title">
+      <div class="book-spotlight-media">
+        <span class="book-badge">Novità · Dicembre 2026</span>
+        <img src="src/assets/Nuova_uscita.jpg" alt="Della mia affollata solitudine" class="book-spotlight-cover" />
+      </div>
+      <div class="book-spotlight-content">
+        <p class="book-spotlight-kicker">Il lungo cammino di un maestro... ultimo tratto</p>
+        <h3 id="nuova-uscita-title" class="book-spotlight-title">Della mia affollata solitudine</h3>
+        <p class="book-spotlight-desc">
+          Al di là delle passioni, delle azioni, dei pensieri, dei dubbi, delle confessioni di un maestro al cospetto dell’ultimo tratto del proprio viaggio terreno, questo breve scritto autobiografico racconta il valore della solitudine, il peso di ogni singolo incontro, il lato oscuro delle grandi scelte in lotta con le bizzarrie del fato. Per una volta, si girano le spalle al mito per inseguire il vero. Niente menzogne, niente orpelli, niente eroi ma un uomo solo alla strenua ricerca di se stesso.
+        </p>
+        <p class="book-spotlight-meta">In uscita dicembre 2026 — <strong>Delos Digital</strong> editore</p>
+      </div>
+    </article>
+
     <div class="book-list">
 
       <!-- Книга 1 -->
@@ -61,6 +77,83 @@
 
 <style>
   .libri-section { padding: 80px 20px; }
+
+  /* Блок новинки */
+  .book-spotlight {
+    margin-top: 2rem;
+    padding: 24px;
+    display: grid;
+    gap: 24px;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(197, 160, 89, 0.12), rgba(39, 39, 42, 0.55));
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .book-spotlight-media {
+    position: relative;
+    max-width: 180px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .book-badge {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #18181b;
+    background-color: #C5A059;
+    border-radius: 999px;
+  }
+
+  .book-spotlight-cover {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .book-spotlight-kicker {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #C5A059;
+  }
+
+  .book-spotlight-title {
+    margin: 0 0 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .book-spotlight-desc {
+    margin: 0 0 14px;
+    color: #d4d4d8;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .book-spotlight-meta {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #a1a1aa;
+  }
+
+  .book-spotlight-meta strong {
+    color: #e4e4e7;
+    font-weight: 600;
+  }
+
+  /* Сітка решти книг */
   .book-list { display: grid; gap: 2rem; margin-top: 2rem; }
   
   .book-card { display: block; padding: 20px; background: rgba(39, 39, 42, 0.4); border: 1px solid rgba(63, 63, 70, 0.5); border-radius: 12px; transition: transform 0.3s ease; text-decoration: none; color: inherit; }
@@ -77,6 +170,16 @@
   .video-wrapper { border-radius: 8px; overflow: hidden; border: 1px solid rgba(63, 63, 70, 0.5); }
   
   @media (min-width: 768px) {
+    .book-spotlight {
+      grid-template-columns: 180px 1fr;
+      padding: 28px;
+      gap: 28px;
+    }
+
+    .book-spotlight-media {
+      margin: 0;
+    }
+
     .book-list { grid-template-columns: 1fr 1fr; }
   }
 </style>
