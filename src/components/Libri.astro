@@ -83,6 +83,7 @@
     margin-top: 2rem;
     padding: 24px;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     align-items: center;
     background: linear-gradient(135deg, rgba(197, 160, 89, 0.12), rgba(39, 39, 42, 0.55));
@@ -92,10 +93,13 @@
   }
 
   .book-spotlight-media {
-    position: relative;
-    max-width: 190px;
+    min-width: 0;
     width: 100%;
+    max-width: 210px;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .book-badge {
@@ -103,10 +107,10 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 12px;
-    padding: 8px 16px;
-    font-size: 0.75rem;
+    padding: 8px 14px;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     white-space: nowrap;
     color: #09090b;
@@ -123,6 +127,11 @@
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   }
 
+  .book-spotlight-content {
+    min-width: 0;
+    text-align: center;
+  }
+
   .book-spotlight-kicker {
     margin: 0 0 6px;
     font-size: 0.95rem;
@@ -133,7 +142,7 @@
   .book-spotlight-title {
     margin: 0 0 12px;
     font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
     line-height: 1.25;
     text-transform: uppercase;
     color: #fff;
@@ -158,32 +167,39 @@
   }
 
   /* Сітка решти книг */
-  .book-list { display: grid; gap: 2rem; margin-top: 2rem; }
+  .book-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 2rem; }
   
-  .book-card { display: block; padding: 20px; background: rgba(39, 39, 42, 0.4); border: 1px solid rgba(63, 63, 70, 0.5); border-radius: 12px; transition: transform 0.3s ease; text-decoration: none; color: inherit; }
+  .book-card { display: block; padding: 20px; background: rgba(39, 39, 42, 0.4); border: 1px solid rgba(63, 63, 70, 0.5); border-radius: 12px; transition: transform 0.3s ease; text-decoration: none; color: inherit; min-width: 0; }
   .book-card:hover { transform: translateY(-5px); border-color: #C5A059; }
 
-  .book-flex { display: flex; gap: 20px; align-items: center; }
+  .book-flex { display: flex; gap: 20px; align-items: center; min-width: 0; }
   .book-image-wrapper { width: 100px; flex-shrink: 0; }
+  .book-content { min-width: 0; }
   .book-cover { width: 100%; height: auto; border-radius: 4px; display: block; }
   .book-title { margin: 0 0 10px; font-family: 'Playfair Display', serif; color: #fff; }
   .book-desc { margin: 0; color: #a1a1aa; font-size: 0.95rem; }
 
   /* Спеціальний стиль для книги з відео */
-  .book-card-with-video { display: grid; gap: 15px; }
+  .book-card-with-video { display: grid; gap: 15px; min-width: 0; }
   .video-wrapper { border-radius: 8px; overflow: hidden; border: 1px solid rgba(63, 63, 70, 0.5); }
   
   @media (min-width: 768px) {
     .book-spotlight {
-      grid-template-columns: 190px 1fr;
+      grid-template-columns: 210px minmax(0, 1fr);
       padding: 28px;
       gap: 28px;
+      align-items: start;
     }
 
     .book-spotlight-media {
       margin: 0;
+      align-items: flex-start;
     }
 
-    .book-list { grid-template-columns: 1fr 1fr; }
+    .book-spotlight-content {
+      text-align: left;
+    }
+
+    .book-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
